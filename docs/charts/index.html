@@ -1,0 +1,1221 @@
+<!doctype html><html data-md-kind="document"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; font-src data:; style-src &#x27;unsafe-inline&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Explore charts</title><style>@layer md-structural, md-features, md-theme, md-export, md-export-user, md-workspace, md-user;
+
+@layer md-structural {
+.markdown-body {
+  box-sizing: border-box;
+  max-width: var(--md-content-width);
+  margin: 0 auto;
+  padding: var(--md-content-padding);
+  font-family: var(--md-font-family);
+  font-size: var(--md-font-size);
+  line-height: var(--md-line-height);
+  color: var(--md-foreground);
+  background-color: var(--md-background);
+  overflow-wrap: break-word;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+.markdown-body *,
+.markdown-body *::before,
+.markdown-body *::after {
+  box-sizing: border-box;
+}
+.markdown-body ::selection {
+  background-color: var(--md-selection-background);
+}
+.markdown-body :focus-visible {
+  outline: 2px solid var(--md-focus-ring);
+  outline-offset: 2px;
+}
+.markdown-body > :first-child { margin-top: 0; }
+.markdown-body > :last-child { margin-bottom: 0; }
+
+/* Headings. The anchor is an adjunct link revealed on hover/focus. */
+.markdown-body :is(h1, h2, h3, h4, h5, h6) {
+  position: relative;
+  margin: 1.5em 0 0.6em;
+  font-family: var(--md-heading-font-family);
+  font-weight: var(--md-heading-weight);
+  line-height: 1.25;
+  color: var(--md-heading-color);
+  scroll-margin-top: 1rem;
+}
+.markdown-body h1 { font-size: var(--md-h1-size); }
+.markdown-body h2 { font-size: var(--md-h2-size); }
+.markdown-body h3 { font-size: var(--md-h3-size); }
+.markdown-body h4 { font-size: var(--md-h4-size); }
+.markdown-body h5 { font-size: var(--md-h5-size); }
+.markdown-body h6 { font-size: var(--md-h6-size); color: var(--md-muted); }
+.markdown-body :is(h1, h2) {
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--md-heading-border);
+}
+.markdown-body .md-heading-anchor {
+  position: absolute;
+  left: 0;
+  transform: translateX(-100%);
+  padding-right: 0.25em;
+  font-weight: 400;
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.12s ease-out;
+}
+.markdown-body .md-heading:hover > .md-heading-anchor,
+.markdown-body .md-heading:focus-within > .md-heading-anchor,
+.markdown-body .md-heading-anchor:focus-visible {
+  opacity: 1;
+}
+
+/* Flow content. */
+.markdown-body :is(p, blockquote, ul, ol, dl, table, pre, details, figure, hr, .md-toc, .md-callout, .md-transclusion, .md-math-display, .md-diagram) {
+  margin-top: 0;
+  margin-bottom: var(--md-block-gap);
+}
+.markdown-body p { margin-top: 0; }
+.markdown-body :is(blockquote, li, dd, td, th, .md-callout-content, .md-transclusion) > :first-child { margin-top: 0; }
+.markdown-body :is(blockquote, li, dd, td, th, .md-callout-content, .md-transclusion) > :last-child { margin-bottom: 0; }
+
+.markdown-body a { color: var(--md-link-color); text-decoration: var(--md-link-decoration); }
+.markdown-body a:hover { text-decoration: underline; }
+.markdown-body a:not([href]) { color: inherit; text-decoration: none; }
+
+.markdown-body :is(strong, b, th) { font-weight: 600; }
+.markdown-body :is(sub, sup) { font-size: 0.75em; line-height: 0; }
+.markdown-body del { text-decoration: line-through; }
+.markdown-body abbr[title] { text-decoration: underline dotted; cursor: help; }
+.markdown-body hr {
+  height: 0.25em;
+  padding: 0;
+  border: 0;
+  background-color: var(--md-border);
+  border-radius: 0.125em;
+}
+
+.markdown-body blockquote {
+  padding: 0 1em;
+  color: var(--md-muted);
+  border-left: 0.25em solid var(--md-blockquote-border);
+}
+
+/* Lists. */
+.markdown-body :is(ul, ol) { padding-left: 2em; }
+.markdown-body li + li { margin-top: 0.25em; }
+.markdown-body li > p { margin-bottom: var(--md-block-gap); }
+.markdown-body li > :is(ul, ol) { margin-top: 0.25em; margin-bottom: 0; }
+.markdown-body :is(ul, ol) :is(ul, ol) { margin-bottom: 0; }
+.markdown-body ol ol { list-style-type: lower-alpha; }
+.markdown-body ol ol ol { list-style-type: lower-roman; }
+.markdown-body dd { margin-left: 0; padding-left: 1.5em; }
+.markdown-body dt { font-weight: 600; }
+
+/* Task lists: layout only (the checkbox look is a feature). The box hangs in
+   the item's left padding and is centered on the first line box. md-task-list
+   marks a list with any task item: a bulleted list of tasks only is flush, a
+   bulleted list mixing items hangs its boxes in the bullet gutter, and an
+   ordered list keeps its numbers (they carry the start and order). An item is
+   at least one line box tall, so a task holding only its box (out of flow)
+   keeps the box's line and doesn't overlap the next block. An empty task with
+   a nested list or other block has no first line of its own, and a selector
+   can't see whether text follows the box, so the renderer marks it
+   (md-task-empty), and the feature CSS puts an empty line box before its
+   blocks, which holds the box (and an ordered list's number) on a row of its
+   own. */
+.markdown-body ul.md-task-list:not(:has(> li:not(.md-task))) { padding-left: 0; }
+.markdown-body ul > .md-task { list-style: none; }
+.markdown-body .md-task {
+  position: relative;
+  min-height: calc(var(--md-line-height) * 1em);
+  padding-left: 1.75em;
+}
+.markdown-body .md-task > .md-task-checkbox,
+.markdown-body .md-task > p:first-child > .md-task-checkbox:first-child {
+  position: absolute;
+  left: 0;
+  top: calc((var(--md-line-height) - 1.05) * 0.5em);
+  margin: 0;
+}
+.markdown-body ul:has(> li:not(.md-task)) > .md-task { padding-left: 0; }
+.markdown-body ul:has(> li:not(.md-task)) > .md-task > .md-task-checkbox,
+.markdown-body ul:has(> li:not(.md-task)) > .md-task > p:first-child > .md-task-checkbox:first-child { left: -1.5em; }
+
+/* Tables scroll inside themselves instead of widening the page. */
+.markdown-body table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow: auto;
+  border-spacing: 0;
+  border-collapse: collapse;
+}
+.markdown-body :is(th, td) {
+  padding: 0.375em 0.8em;
+  border: 1px solid var(--md-border);
+  text-align: start;
+}
+.markdown-body :is(th, td)[align="center"] { text-align: center; }
+.markdown-body :is(th, td)[align="right"] { text-align: end; }
+.markdown-body :is(th, td)[align="left"] { text-align: start; }
+
+/* Code. */
+.markdown-body :is(code, kbd, samp, tt) {
+  font-family: var(--md-code-font);
+  font-size: var(--md-code-font-size);
+}
+.markdown-body :not(pre) > code {
+  padding: 0.2em 0.4em;
+  color: var(--md-code-foreground);
+  background-color: var(--md-code-background);
+  border-radius: calc(var(--md-radius) * 0.6);
+  overflow-wrap: anywhere;
+}
+.markdown-body pre {
+  padding: 1em;
+  overflow: auto;
+  font-family: var(--md-code-font);
+  font-size: var(--md-code-font-size);
+  line-height: 1.45;
+  tab-size: 4;
+  white-space: pre;
+  color: var(--md-code-foreground);
+  background-color: var(--md-code-background);
+  border-radius: var(--md-radius);
+}
+.markdown-body pre code {
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+  background: transparent;
+  border-radius: 0;
+  overflow-wrap: normal;
+  white-space: inherit; /* the pre decides (print wraps it; a value here would win over the pre's) */
+}
+.markdown-body kbd {
+  display: inline-block;
+  padding: 0.1em 0.45em;
+  color: var(--md-foreground);
+  background-color: var(--md-code-background);
+  border: 1px solid var(--md-border);
+  border-bottom-width: 2px;
+  border-radius: calc(var(--md-radius) * 0.6);
+}
+
+/* Media never widens the page. */
+.markdown-body :is(img, video, svg, canvas) { max-width: 100%; }
+.markdown-body :is(img, video) { height: auto; }
+.markdown-body img { border-style: none; background-color: transparent; }
+.markdown-body figure { margin-left: 0; margin-right: 0; }
+.markdown-body figcaption { margin-top: 0.5em; font-size: 0.875em; color: var(--md-muted); text-align: center; }
+
+.markdown-body details > summary { cursor: pointer; }
+.markdown-body details:not(.md-callout) > summary { margin-bottom: 0.5em; }
+.markdown-body details:not([open]):not(.md-callout) > summary { margin-bottom: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .markdown-body *, .markdown-body *::before, .markdown-body *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}
+
+@media print {
+  .markdown-body { max-width: none; padding: 0; color: #000; background: transparent; }
+  .markdown-body pre { white-space: pre-wrap; break-inside: avoid; }
+  .markdown-body :is(img, table, .md-callout, .md-diagram) { break-inside: avoid; }
+  .markdown-body .md-heading-anchor { display: none; }
+}
+}
+
+@layer md-features {
+/* ---- headings and tables (classes added by the renderer) ---- */
+.markdown-body .md-heading-anchor { color: var(--md-muted); }
+.markdown-body .md-heading-anchor:empty::before { content: "#"; }
+.markdown-body .md-heading-anchor:hover { color: var(--md-link-color); text-decoration: none; }
+.markdown-body .md-heading:target > .md-heading-anchor { opacity: 1; }
+.markdown-body .md-table :is(tbody, tfoot) tr:nth-child(2n) { background-color: var(--md-table-stripe-background); }
+.markdown-body .md-table thead th { background-color: var(--md-table-stripe-background); }
+
+/* ---- tasks (box layout is structural) ---- */
+.markdown-body .md-task-list > .md-task + .md-task { margin-top: 0.25em; }
+/* No text follows the box, a block does (A17): an empty line of its own holds the box above the block. */
+.markdown-body .md-task.md-task-empty::before { content: "\200b"; display: block; }
+.markdown-body .md-task-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-grid;
+  place-content: center;
+  flex: none;
+  width: 1.05em;
+  height: 1.05em;
+  margin: 0 0.4em 0 0;
+  vertical-align: -0.15em;
+  color: var(--md-accent-foreground);
+  background-color: var(--md-background);
+  border: 1.5px solid var(--md-muted);
+  border-radius: calc(var(--md-radius) * 0.5);
+  cursor: default;
+}
+.markdown-body .md-task-checkbox::before {
+  content: "";
+  width: 0.3em;
+  height: 0.58em;
+  border: solid currentColor;
+  border-width: 0 0.14em 0.14em 0;
+  transform: translateY(-0.06em) rotate(45deg);
+  opacity: 0;
+}
+.markdown-body .md-task-checkbox:checked,
+.markdown-body .md-task-checkbox[data-md-task="done"] {
+  background-color: var(--md-accent);
+  border-color: var(--md-accent);
+}
+.markdown-body .md-task-checkbox:checked::before,
+.markdown-body .md-task-checkbox[data-md-task="done"]::before { opacity: 1; }
+/* Inapplicable ([~]) and custom markers ([?], [-], ...) show the marker, never a tick. */
+.markdown-body .md-task-checkbox[data-md-task="inapplicable"],
+.markdown-body .md-task-checkbox[data-md-task="custom"] {
+  color: var(--md-muted);
+  background-color: var(--md-background);
+  border-color: var(--md-muted);
+}
+.markdown-body .md-task-checkbox[data-md-task="inapplicable"]::before,
+.markdown-body .md-task-checkbox[data-md-task="custom"]::before {
+  width: auto;
+  height: auto;
+  border: 0;
+  transform: none;
+  opacity: 1;
+  font: 600 0.75em/1 var(--md-code-font);
+}
+.markdown-body .md-task-checkbox[data-md-task="inapplicable"]::before { content: "\2013"; }
+.markdown-body .md-task-checkbox[data-md-task="custom"]::before { content: attr(data-md-task-marker); }
+/* data-md-task is on the checkbox, which is first in the item or in its first paragraph; only that one decides the item. */
+.markdown-body .md-task:has(> .md-task-checkbox[data-md-task="done"], > p:first-child > .md-task-checkbox[data-md-task="done"]) {
+  color: var(--md-task-done-color);
+}
+.markdown-body .md-task:has(> .md-task-checkbox[data-md-task="done"], > p:first-child > .md-task-checkbox[data-md-task="done"]) > :is(ul, ol) {
+  color: var(--md-foreground);
+}
+.markdown-body .md-task:has(> .md-task-checkbox[data-md-task="inapplicable"], > p:first-child > .md-task-checkbox[data-md-task="inapplicable"]) {
+  color: var(--md-muted);
+}
+/* Render-html emits every checkbox disabled; a host enables the ones it can toggle. */
+.markdown-body .md-task-checkbox:not(:disabled) { cursor: pointer; }
+.markdown-body .md-task-checkbox:not(:disabled):hover {
+  border-color: var(--md-accent);
+  box-shadow: 0 0 0 0.2em var(--md-hover-background);
+}
+/* A toggle the host has not answered yet shows the requested state, dimmed. */
+.markdown-body .md-task-checkbox.md-task-pending { cursor: progress; opacity: 0.6; }
+
+/*
+ * A short message from the host (a refused task toggle): an element of its own that carries the root class, so
+ * it reads the same tokens, fixed at the bottom of the viewport.
+ */
+.markdown-body.md-host-notice {
+  position: fixed;
+  bottom: 12px;
+  left: 50%;
+  z-index: 10;
+  width: max-content;
+  max-width: min(90%, 40em);
+  margin: 0;
+  padding: 6px 12px;
+  transform: translateX(-50%);
+  border: 1px solid var(--md-border);
+  border-radius: var(--md-radius);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.25);
+  font-size: 0.9em;
+}
+.markdown-body.md-host-notice[hidden] { display: none; }
+
+/* ---- callouts (div, or details/summary when collapsible) ---- */
+.markdown-body .md-callout {
+  --_c: var(--md-callout-border);
+  --_bg: var(--md-callout-background);
+  padding: 0.75em 1em;
+  color: var(--md-foreground);
+  background-color: var(--_bg);
+  border-left: var(--md-callout-bar-width) solid var(--_c);
+  border-radius: var(--md-radius);
+}
+
+.markdown-body .md-callout[data-md-callout-family="note"] {
+  --_c: var(--md-callout-note-border);
+  --_bg: var(--md-callout-note-background);
+}
+.markdown-body .md-callout[data-md-callout-family="note"] > .md-callout-title::before { content: "i"; }
+
+.markdown-body .md-callout[data-md-callout-family="tip"] {
+  --_c: var(--md-callout-tip-border);
+  --_bg: var(--md-callout-tip-background);
+}
+.markdown-body .md-callout[data-md-callout-family="tip"] > .md-callout-title::before { content: ""; border-radius: 0; clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+
+.markdown-body .md-callout[data-md-callout-family="important"] {
+  --_c: var(--md-callout-important-border);
+  --_bg: var(--md-callout-important-background);
+}
+.markdown-body .md-callout[data-md-callout-family="important"] > .md-callout-title::before { content: "!"; border-radius: 0.3em; }
+
+.markdown-body .md-callout[data-md-callout-family="warning"] {
+  --_c: var(--md-callout-warning-border);
+  --_bg: var(--md-callout-warning-background);
+}
+.markdown-body .md-callout[data-md-callout-family="warning"] > .md-callout-title::before { content: "!"; border-radius: 0; padding-top: 0.3em; clip-path: polygon(50% 4%, 100% 94%, 0 94%); }
+
+.markdown-body .md-callout[data-md-callout-family="caution"] {
+  --_c: var(--md-callout-caution-border);
+  --_bg: var(--md-callout-caution-background);
+}
+.markdown-body .md-callout[data-md-callout-family="caution"] > .md-callout-title::before { content: "\00D7"; border-radius: 0; clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
+.markdown-body .md-callout-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin: 0 0 0.5em;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--md-foreground);
+}
+.markdown-body .md-callout-title:last-child { margin-bottom: 0; }
+.markdown-body .md-callout-title::before {
+  content: "i";
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.4em;
+  height: 1.4em;
+  font: 700 0.8em/1 var(--md-font-family);
+  color: var(--_bg);
+  background-color: var(--_c);
+  border-radius: 50%;
+}
+.markdown-body .md-callout[data-md-callout="quote"] > .md-callout-title::before,
+.markdown-body .md-callout[data-md-callout="cite"] > .md-callout-title::before { content: "\201C"; }
+.markdown-body .md-callout-content > :last-child { margin-bottom: 0; }
+.markdown-body .md-callout .md-callout { margin-top: 0.75em; }
+/* Collapsible variant: <details class="md-callout"><summary class="md-callout-title">. */
+.markdown-body details.md-callout > summary.md-callout-title {
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+.markdown-body details.md-callout > summary.md-callout-title::-webkit-details-marker { display: none; }
+.markdown-body details.md-callout > summary.md-callout-title::after {
+  content: "";
+  flex: none;
+  width: 0.45em;
+  height: 0.45em;
+  margin-left: auto;
+  border: solid var(--md-muted);
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease-out;
+}
+.markdown-body details.md-callout[open] > summary.md-callout-title::after { transform: rotate(45deg); }
+.markdown-body details.md-callout:not([open]) > summary.md-callout-title { margin-bottom: 0; }
+
+/* ---- footnotes ---- */
+.markdown-body .md-footnote-ref {
+  font-size: 0.8em;
+  font-weight: 500;
+  text-decoration: none;
+}
+.markdown-body :is(a, span).md-footnote-ref:not(sup *) { vertical-align: super; line-height: 0; }
+.markdown-body .md-footnote-ref:hover { text-decoration: underline; }
+.markdown-body :is(.md-footnote-ref:target, :target > .md-footnote-ref) {
+  background-color: var(--md-mark-background);
+  border-radius: 0.2em;
+}
+.markdown-body .md-footnotes {
+  margin-top: 2em;
+  padding-top: 0.5em;
+  font-size: 0.875em;
+  color: var(--md-muted);
+  border-top: 1px solid var(--md-border);
+}
+.markdown-body .md-footnotes > hr:first-child { display: none; }
+.markdown-body .md-footnotes :is(ol, ul) { margin-bottom: 0; }
+.markdown-body .md-footnote { scroll-margin-top: 1rem; }
+.markdown-body .md-footnote:target {
+  background-color: var(--md-hover-background);
+  border-radius: calc(var(--md-radius) * 0.5);
+  outline: 0.4em solid var(--md-hover-background);
+}
+.markdown-body .md-footnote p { margin-bottom: 0.25em; }
+.markdown-body .md-footnote-backref {
+  margin-left: 0.25em;
+  text-decoration: none;
+  font-family: var(--md-font-family);
+}
+.markdown-body .md-footnote-backref:hover { text-decoration: underline; }
+
+/* Preview popover (runtime-web's footnote enhancer): its own .markdown-body, mounted outside the document root, so the
+   tokens and prose styles apply; the runtime sets left, top and max-height. Widths are measures of the text and of the
+   viewport, never pixels, so it reflows with zoom and narrow panels. */
+.markdown-body.md-footnote-popover {
+  position: fixed;
+  inset: auto;
+  z-index: 10;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(60ch, calc(100vw - 1rem));
+  max-height: min(24rem, 60vh);
+  margin: 0;
+  padding: 0.5em 0.75em;
+  overflow: auto;
+  overscroll-behavior: contain;
+  font-size: calc(var(--md-font-size) * 0.9);
+  color: var(--md-foreground);
+  background-color: var(--md-background);
+  border: 1px solid var(--md-border);
+  border-radius: var(--md-radius);
+  box-shadow: 0 0.25rem 1rem color-mix(in srgb, var(--md-foreground) 22%, transparent);
+  outline: 1px solid transparent;
+}
+.markdown-body.md-footnote-popover[hidden] { display: none; }
+.markdown-body.md-footnote-popover > :first-child { margin-top: 0; }
+.markdown-body.md-footnote-popover > :last-child { margin-bottom: 0; }
+.markdown-body.md-footnote-popover p { margin-bottom: 0.4em; }
+.markdown-body.md-footnote-popover .md-footnote-popover-link {
+  color: var(--md-link-color);
+  text-decoration: var(--md-link-decoration);
+}
+.markdown-body.md-footnote-popover .md-footnote-popover-more {
+  color: var(--md-muted);
+  font-style: italic;
+}
+
+/* ---- table of contents ---- */
+.markdown-body .md-toc {
+  padding: 0.75em 1em;
+  color: var(--md-foreground);
+  background-color: var(--md-code-background);
+  border: 1px solid var(--md-border);
+  border-radius: var(--md-radius);
+}
+.markdown-body .md-toc :is(ul, ol) { margin: 0; padding-left: 1.25em; list-style: none; }
+.markdown-body .md-toc > :is(ul, ol) { padding-left: 0; }
+.markdown-body .md-toc li + li { margin-top: 0.15em; }
+.markdown-body .md-toc a { color: var(--md-muted); }
+.markdown-body .md-toc a:hover { color: var(--md-accent); text-decoration: none; }
+.markdown-body .md-toc a[aria-current] { color: var(--md-foreground); font-weight: 600; }
+
+/* ---- math ---- */
+.markdown-body .md-math { color: inherit; }
+.markdown-body .md-math-inline { display: inline; }
+.markdown-body .md-math-inline > svg { vertical-align: middle; }
+.markdown-body .md-math-display {
+  display: block;
+  margin-top: 1em;
+  overflow-x: auto; /* default: never widen the page */
+  overflow-y: hidden;
+  text-align: center;
+}
+.markdown-body .md-math-display > svg { max-width: none; }
+.markdown-body .md-math-display.md-math-scroll { overflow-x: auto; }
+.markdown-body .md-math-display.md-math-linebreak {
+  overflow-x: visible; /* the renderer already broke the lines */
+  white-space: normal;
+}
+.markdown-body .md-math-display.md-math-linebreak > svg { max-width: 100%; }
+.markdown-body .md-math-display.md-math-scale { overflow-x: visible; }
+.markdown-body .md-math-display.md-math-scale > svg { max-width: 100%; height: auto; }
+.markdown-body mjx-container { color: inherit; }
+.markdown-body mjx-container[display="true"] { display: block; margin: 1em 0; text-align: center; }
+.markdown-body mjx-assistive-mml {
+  position: absolute;
+  /* Pinned inside the container: at its static position, after a full-width (tagged) SVG, it would overflow it. */
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  padding: 1px;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  user-select: none;
+}
+/* Source fallback (rendering "source", or TeX that failed to typeset). */
+.markdown-body .md-math-source {
+  font-family: var(--md-code-font);
+  font-size: var(--md-code-font-size);
+  color: var(--md-code-foreground);
+  background-color: var(--md-code-background);
+  border-radius: calc(var(--md-radius) * 0.6);
+}
+.markdown-body :is(span, code).md-math-source { padding: 0.2em 0.4em; }
+.markdown-body :is(div, pre).md-math-source,
+.markdown-body .md-math-display .md-math-source {
+  display: block;
+  padding: 0.75em 1em;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  text-align: start;
+}
+.markdown-body .md-math[data-md-error] {
+  text-decoration: underline wavy var(--md-error);
+  text-underline-offset: 0.2em;
+}
+.markdown-body .md-math-display[data-md-error] {
+  text-decoration: none;
+  border-left: 0.25em solid var(--md-error);
+  border-radius: var(--md-radius);
+}
+.markdown-body .md-math[data-md-error] .md-math-source { color: var(--md-error); }
+
+/* ---- code (the wrapper, when the highlighter provides one) ---- */
+.markdown-body .md-code:not(pre) {
+  margin-bottom: var(--md-block-gap);
+  overflow: hidden;
+  background-color: var(--md-code-background);
+  border-radius: var(--md-radius);
+}
+.markdown-body .md-code:not(pre) > pre { margin: 0; border-radius: 0; background-color: transparent; }
+.markdown-body .shiki { color: var(--shiki-light, var(--md-code-foreground)); }
+.markdown-body .shiki span {
+  color: var(--shiki-light, inherit);
+  font-style: var(--shiki-light-font-style, inherit);
+  font-weight: var(--shiki-light-font-weight, inherit);
+  text-decoration: var(--shiki-light-text-decoration, inherit);
+}
+.markdown-body[data-md-code-background="shiki"] .shiki { background-color: var(--shiki-light-bg, var(--md-code-background)); }
+.markdown-body[data-md-color-scheme="dark"] .shiki { color: var(--shiki-dark, var(--md-code-foreground)); }
+.markdown-body[data-md-color-scheme="dark"] .shiki span {
+  color: var(--shiki-dark, inherit);
+  font-style: var(--shiki-dark-font-style, inherit);
+  font-weight: var(--shiki-dark-font-weight, inherit);
+  text-decoration: var(--shiki-dark-text-decoration, inherit);
+}
+.markdown-body[data-md-color-scheme="dark"][data-md-code-background="shiki"] .shiki { background-color: var(--shiki-dark-bg, var(--md-code-background)); }
+@media (prefers-color-scheme: dark) {
+.markdown-body[data-md-color-scheme="auto"] .shiki { color: var(--shiki-dark, var(--md-code-foreground)); }
+.markdown-body[data-md-color-scheme="auto"] .shiki span {
+  color: var(--shiki-dark, inherit);
+  font-style: var(--shiki-dark-font-style, inherit);
+  font-weight: var(--shiki-dark-font-weight, inherit);
+  text-decoration: var(--shiki-dark-text-decoration, inherit);
+}
+.markdown-body[data-md-color-scheme="auto"][data-md-code-background="shiki"] .shiki { background-color: var(--shiki-dark-bg, var(--md-code-background)); }
+}
+
+/* ---- inline marks and spans ---- */
+.markdown-body mark,
+.markdown-body .md-mark {
+  padding: 0 0.15em;
+  color: var(--md-mark-foreground);
+  background-color: var(--md-mark-background);
+  border-radius: 0.2em;
+}
+/* More contrast asked for (data-md-contrast="more"): no tint to rely on, an outline in the text color instead. */
+.markdown-body[data-md-contrast="more"] :is(mark, .md-mark) {
+  outline: 1px solid currentColor;
+  outline-offset: 1px;
+}
+/* `[text]{...}` span: a hook for author attributes; no default look of its own. */
+.markdown-body .md-span { display: inline; }
+
+/* ---- definition lists ---- */
+.markdown-body .md-definition-list dt { margin-top: 1em; font-style: normal; font-weight: 600; }
+.markdown-body .md-definition-list dt:first-child { margin-top: 0; }
+.markdown-body .md-definition-list dd { margin: 0.25em 0 0.5em; padding-left: 1.5em; color: var(--md-foreground); }
+
+/* ---- raw HTML wrapper (already sanitized) ---- */
+.markdown-body :is(div, section, p).md-raw-html { display: block; max-width: 100%; overflow-x: auto; }
+.markdown-body span.md-raw-html { display: inline; }
+.markdown-body .md-raw-html > :first-child { margin-top: 0; }
+
+/* ---- wikilinks and transclusions ---- */
+.markdown-body .md-wikilink { color: var(--md-wikilink-color); text-decoration: none; }
+.markdown-body .md-wikilink:hover { text-decoration: underline; }
+.markdown-body .md-wikilink[data-md-unresolved] {
+  color: var(--md-wikilink-unresolved-color);
+  text-decoration: underline dashed;
+  text-underline-offset: 0.2em;
+}
+.markdown-body .md-transclusion {
+  padding: 0.25em 1em;
+  border-left: 0.25em solid var(--md-blockquote-border);
+  border-radius: calc(var(--md-radius) * 0.5);
+  background-color: var(--md-table-stripe-background);
+}
+.markdown-body .md-transclusion .md-transclusion { margin-top: 0.5em; }
+/* An unexpanded embed in running text: an inert placeholder, or a link where the host resolved it. */
+.markdown-body :is(span, a).md-transclusion {
+  display: inline;
+  padding: 0 0.3em;
+  border-left-width: 0.2em;
+  background-color: transparent;
+}
+.markdown-body a.md-transclusion { color: var(--md-wikilink-color); text-decoration: none; }
+.markdown-body a.md-transclusion:hover { text-decoration: underline; }
+.markdown-body span.md-transclusion[data-md-unresolved] { color: var(--md-wikilink-unresolved-color); }
+
+/* ---- tags ---- */
+.markdown-body .md-tag {
+  color: var(--md-tag-color);
+  background-color: var(--md-tag-background);
+  border-radius: 999px;
+  padding: 0 0.4em;
+}
+
+/* ---- emoji shortcodes: the character as drawn, never slanted inside emphasis ---- */
+.markdown-body .md-emoji { font-style: normal; }
+
+/* ---- unresolved footnote references ---- */
+.markdown-body .md-footnote-unresolved {
+  color: var(--md-muted);
+  text-decoration: underline dashed;
+  text-underline-offset: 0.2em;
+}
+
+/* ---- semantic constructs rendered as source until their features land ---- */
+.markdown-body :is(.md-citation, .md-crossref, .md-platform-ref, .md-role) {
+  color: var(--md-muted);
+}
+.markdown-body .md-directive {
+  padding: 0.25em 1em;
+  border-left: 0.25em solid var(--md-border);
+}
+
+/* ---- view blocks without results: a label over the block's source ---- */
+.markdown-body .md-view > .md-view-label {
+  margin: 0 0 0.25em;
+  color: var(--md-muted);
+  font-size: 0.85em;
+  font-weight: 600;
+}
+
+/* ---- view blocks with results: the shared table, border and muted tokens; no view tokens of their own ---- */
+.markdown-body .md-view > * + * { margin-top: 0.5em; }
+.markdown-body .md-view-table td { white-space: pre-wrap; }
+.markdown-body .md-view-table tfoot td { color: var(--md-muted); font-size: 0.9em; }
+.markdown-body .md-view-list { margin: 0; }
+.markdown-body .md-view-list > li { overflow-wrap: anywhere; }
+.markdown-body .md-view-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(14em, 100%), 1fr));
+  gap: 0.75em;
+}
+.markdown-body .md-view-card {
+  padding: 0.5em 0.75em;
+  border: 1px solid var(--md-border);
+  border-radius: var(--md-radius);
+  overflow-wrap: anywhere;
+}
+.markdown-body .md-view-card > dl { margin: 0; }
+.markdown-body .md-view-card dt { color: var(--md-muted); font-size: 0.85em; }
+.markdown-body .md-view-card dd { margin: 0 0 0.25em; }
+.markdown-body .md-view-image {
+  display: block;
+  max-width: 100%;
+  max-height: 10em;
+  margin-bottom: 0.5em;
+  border-radius: calc(var(--md-radius) * 0.5);
+  object-fit: cover;
+}
+/* A view cell an editing host lets a person edit in place: its editor fills the cell. */
+.markdown-body [data-md-cell] { cursor: text; }
+.markdown-body .md-cell-editor { display: inline-flex; flex-direction: column; gap: 0.15em; width: 100%; }
+.markdown-body .md-cell-editor > :is(input:not([type="checkbox"]), select) { box-sizing: border-box; width: 100%; min-width: 6em; font: inherit; }
+.markdown-body .md-cell-reason { color: var(--md-error); font-size: 0.85em; white-space: normal; }
+.markdown-body .md-cell-pending { cursor: progress; opacity: 0.6; }
+.markdown-body .md-base-views { display: flex; flex-wrap: wrap; gap: 0.25em; margin: 0 0 0.75em; border-bottom: 1px solid var(--md-border); }
+.markdown-body .md-base-views > [role="tab"] { font: inherit; color: inherit; background: none; border: 0; border-bottom: 2px solid transparent; padding: 0.25em 0.75em; cursor: pointer; }
+.markdown-body .md-base-views > [aria-selected="true"] { border-bottom-color: var(--md-accent); font-weight: 600; }
+.markdown-body .md-base-note { margin: 0 0 0.75em; color: var(--md-muted); font-size: 0.9em; }
+.markdown-body .md-view-group > .md-view-group-label { margin: 0 0 0.25em; font-weight: 600; }
+.markdown-body .md-view-group + .md-view-group { margin-top: 1em; }
+.markdown-body :is(.md-view-aggregates, .md-view-summaries) {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0 1em;
+  margin: 0.25em 0 0;
+  color: var(--md-muted);
+  font-size: 0.9em;
+}
+.markdown-body :is(.md-view-aggregates, .md-view-summaries) > dd { margin: 0; }
+.markdown-body :is(.md-view-empty, .md-view-note) { margin: 0; color: var(--md-muted); font-style: italic; }
+.markdown-body .md-view-error { margin: 0; color: var(--md-error); }
+
+/* ---- charts: a drawing scales down to its column, never up; a chart not drawn shows its source card ---- */
+.markdown-body .md-chart { margin: 0 0 var(--md-block-gap); }
+.markdown-body .md-chart svg { display: block; max-width: 100%; height: auto; }
+/* measured in md-chart-sans; a glyph outside its subset falls back to the body stack; drawn at its advances */
+.markdown-body .md-chart text { font-family: "md-chart-sans", var(--md-font-family); text-rendering: geometricPrecision; }
+.markdown-body .md-chart-source {
+  margin: 0;
+  padding: 0.75em 1em;
+  overflow-x: auto;
+  font-family: var(--md-code-font);
+  font-size: var(--md-code-font-size);
+  color: var(--md-code-foreground);
+  background-color: var(--md-code-background);
+  border-radius: calc(var(--md-radius) * 0.75);
+}
+.markdown-body .md-chart-error {
+  padding: 0.75rem 1rem;
+  color: var(--md-foreground);
+  background-color: var(--md-callout-caution-background);
+  border-left: 0.25rem solid var(--md-warning);
+}
+.markdown-body .md-chart-error[data-md-error] { border-left-color: var(--md-error); }
+.markdown-body .md-chart-error-message { margin: 0 0 0.25em; font-weight: 600; }
+.markdown-body .md-chart-error-hint { margin: 0 0 0.5em; color: var(--md-muted); }
+
+/* ---- fenced divs: a plain container draws nothing; speaker notes are a muted box ---- */
+.markdown-body .md-container[data-md-notes] {
+  padding: 0.25em 1em;
+  color: var(--md-muted);
+  border-left: 0.25em solid var(--md-border);
+}
+
+/* ---- diagnostics markers ---- */
+.markdown-body .md-diagnostic {
+  text-decoration: underline wavy var(--md-warning);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  cursor: help;
+}
+.markdown-body .md-diagnostic[data-md-severity="error"] { text-decoration-color: var(--md-error); }
+.markdown-body .md-diagnostic[data-md-severity="info"],
+.markdown-body .md-diagnostic[data-md-severity="hint"] { text-decoration-color: var(--md-muted); text-decoration-style: dotted; }
+.markdown-body :is(div, p, section).md-diagnostic {
+  padding: 0.5em 0.75em;
+  text-decoration: none;
+  cursor: default;
+  background-color: var(--md-table-stripe-background);
+  border-left: 0.25em solid var(--md-warning);
+  border-radius: calc(var(--md-radius) * 0.5);
+}
+.markdown-body :is(div, p, section).md-diagnostic[data-md-severity="error"] { border-left-color: var(--md-error); }
+
+
+/* ---- diagrams: placeholder and frame ---- */
+.markdown-body .md-diagram {
+  position: relative;
+  min-height: 6rem; /* stable placeholder height while the renderer loads */
+  overflow: hidden;
+  color: var(--md-diagram-foreground);
+  background-color: var(--md-diagram-background);
+  border: 1px solid var(--md-border);
+  border-radius: var(--md-radius);
+}
+.markdown-body .md-diagram-frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: inherit;
+  color: var(--md-diagram-foreground);
+  background-color: var(--md-diagram-background);
+}
+.markdown-body .md-diagram[data-md-diagram-state="loading"] .md-diagram-canvas,
+.markdown-body .md-diagram-frame[data-md-diagram-state="loading"] .md-diagram-canvas {
+  opacity: 0.5;
+}
+.markdown-body :is(.md-diagram, .md-diagram-focus) [hidden] {
+  display: none !important;
+}
+
+.markdown-body .md-diagram-canvas {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: safe center;
+  min-height: inherit;
+  padding: 1rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.markdown-body .md-diagram-canvas > svg {
+  display: block;
+  flex: none;
+  max-width: none; /* readability first: scroll or zoom instead of shrinking labels */
+  height: auto;
+}
+.markdown-body .md-diagram-canvas:focus-visible { outline-offset: -2px; }
+
+/* ---- toolbar: quiet until hover/focus, always reachable by keyboard ---- */
+.markdown-body .md-diagram-toolbar {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  max-width: calc(100% - 1rem);
+  padding: 0.25rem;
+  color: var(--md-diagram-foreground);
+  background-color: var(--md-diagram-control-background);
+  border: 1px solid var(--md-border);
+  border-radius: var(--md-radius);
+  opacity: 0;
+  transition: opacity 0.15s ease-out;
+}
+.markdown-body :is(.md-diagram, .md-diagram-focus):hover .md-diagram-toolbar,
+.markdown-body :is(.md-diagram, .md-diagram-focus):focus-within .md-diagram-toolbar,
+.markdown-body .md-diagram-toolbar:focus-within {
+  opacity: 1;
+}
+@media (hover: none) {
+  .markdown-body .md-diagram-toolbar { opacity: 0.85; }
+}
+
+.markdown-body .md-diagram-button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25em;
+  min-width: 2rem;
+  height: 2rem;
+  margin: 0;
+  padding: 0 0.5rem;
+  font: inherit;
+  font-size: 0.8125rem;
+  line-height: 1;
+  color: inherit;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: calc(var(--md-radius) * 0.75);
+  cursor: pointer;
+}
+.markdown-body .md-diagram-button:hover { background-color: var(--md-hover-background); }
+.markdown-body .md-diagram-button[aria-pressed="true"] {
+  color: var(--md-accent-foreground);
+  background-color: var(--md-accent);
+}
+.markdown-body .md-diagram-button:disabled,
+.markdown-body .md-diagram-button[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: default;
+  background: transparent;
+}
+.markdown-body .md-diagram-zoom {
+  min-width: 3.5em;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--md-muted);
+}
+
+/* ---- source view / static fallback ---- */
+.markdown-body .md-diagram-source {
+  margin: 0;
+  border-radius: 0;
+  background-color: var(--md-code-background);
+}
+.markdown-body .md-diagram > .md-diagram-source:only-child { border-radius: var(--md-radius); }
+
+/* ---- notice: an export that was refused or failed ---- */
+.markdown-body .md-diagram-notice {
+  position: absolute;
+  inset: auto 0.5rem 0.5rem;
+  margin: 0;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--md-foreground);
+  background-color: var(--md-callout-caution-background);
+  border: 1px solid var(--md-border);
+  border-left: 0.25rem solid var(--md-error);
+  border-radius: calc(var(--md-radius) * 0.75);
+}
+
+/* ---- warning: a drawn diagram that may be wrong ---- */
+.markdown-body .md-diagram-warning {
+  margin: 0;
+  padding: 0.5rem 1rem;
+  font-size: 0.8125rem;
+  color: var(--md-foreground);
+  background-color: var(--md-callout-caution-background);
+  border-left: 0.25rem solid var(--md-warning);
+}
+.markdown-body .md-diagram-warning > p { margin: 0 0 0.25rem; }
+.markdown-body .md-diagram-warning > :last-child { margin-bottom: 0; }
+.markdown-body .md-diagram-warning .md-diagram-button {
+  border-color: var(--md-border);
+  background-color: var(--md-diagram-control-background);
+}
+
+/* ---- native error card ---- */
+.markdown-body .md-diagram-error {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  color: var(--md-foreground);
+  background-color: var(--md-callout-caution-background);
+  border-left: 0.25rem solid var(--md-error);
+}
+.markdown-body .md-diagram-error > :last-child { margin-bottom: 0; }
+.markdown-body .md-diagram-error .md-diagram-button {
+  border-color: var(--md-border);
+  background-color: var(--md-diagram-control-background);
+}
+.markdown-body .md-diagram-error .md-diagram-button[aria-pressed="true"] {
+  color: var(--md-accent-foreground);
+  background-color: var(--md-accent);
+}
+
+/* ---- focus view ---- */
+.markdown-body .md-diagram-focus {
+  position: fixed;
+  inset: 1rem;
+  z-index: 1000;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  color: var(--md-diagram-foreground);
+  background-color: var(--md-diagram-background);
+  border: 1px solid var(--md-border);
+  border-radius: var(--md-radius);
+  box-shadow: 0 1rem 3rem rgb(0 0 0 / 0.3);
+}
+.markdown-body .md-diagram-focus:is(:not(dialog), dialog[open]) {
+  display: flex;
+  flex-direction: column;
+}
+.markdown-body .md-diagram-focus::backdrop { background-color: var(--md-diagram-backdrop, rgb(0 0 0 / 0.5)); }
+.markdown-body .md-diagram-focus .md-diagram-toolbar { opacity: 1; }
+.markdown-body .md-diagram-focus .md-diagram-frame { flex: 1 1 auto; min-height: 0; }
+.markdown-body .md-diagram-focus .md-diagram-canvas { min-height: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .markdown-body .md-diagram-toolbar { transition: none; }
+}
+
+/* Print/export: static SVG without preview controls. */
+@media print {
+  .markdown-body .md-diagram-toolbar,
+  .markdown-body .md-diagram-focus { display: none !important; }
+  .markdown-body .md-diagram-canvas { overflow: visible; }
+}
+}
+
+@layer md-theme {
+.markdown-body {
+  color-scheme: light;
+  --md-font-family: "Segoe UI", system-ui, -apple-system, "Roboto", "Helvetica Neue", "Arial", sans-serif;
+  --md-font-size: 16px;
+  --md-line-height: 1.6;
+  --md-code-font: "SFMono-Regular", ui-monospace, "SF Mono", "Menlo", "Consolas", "Liberation Mono", monospace;
+  --md-code-font-size: 0.85em;
+  --md-heading-font-family: inherit;
+  --md-heading-weight: 600;
+  --md-h1-size: 2em;
+  --md-h2-size: 1.6em;
+  --md-h3-size: 1.3em;
+  --md-h4-size: 1.15em;
+  --md-h5-size: 1em;
+  --md-h6-size: 0.9em;
+  --md-content-width: 860px;
+  --md-content-padding: 24px;
+  --md-block-gap: 1em;
+  --md-radius: 6px;
+  --md-background: #ffffff;
+  --md-foreground: #1c1f26;
+  --md-muted: #5b6472;
+  --md-border: #dde1e7;
+  --md-accent: #2563eb;
+  --md-accent-foreground: #ffffff;
+  --md-link-color: #1d4ed8;
+  --md-link-decoration: none;
+  --md-wikilink-color: #1d4ed8;
+  --md-wikilink-unresolved-color: #5b6472;
+  --md-tag-color: #1e40af;
+  --md-tag-background: #e8eefc;
+  --md-heading-color: #1c1f26;
+  --md-heading-border: transparent;
+  --md-blockquote-border: #c9ced6;
+  --md-hover-background: #eef1f5;
+  --md-selection-background: #cfe0ff;
+  --md-focus-ring: #2563eb;
+  --md-error: #c62828;
+  --md-warning: #9a6700;
+  --md-mark-background: #fff3b0;
+  --md-mark-foreground: #1c1f26;
+  --md-table-stripe-background: #f6f7f9;
+  --md-task-done-color: #5b6472;
+  --md-code-background: #f3f4f6;
+  --md-code-foreground: #1c1f26;
+  --md-callout-bar-width: 4px;
+  --md-callout-background: #f3f4f6;
+  --md-callout-border: #6b7280;
+  --md-callout-note-background: #eaf1ff;
+  --md-callout-note-border: #2563eb;
+  --md-callout-tip-background: #e8f7ee;
+  --md-callout-tip-border: #15803d;
+  --md-callout-important-background: #f1ebfe;
+  --md-callout-important-border: #7c3aed;
+  --md-callout-warning-background: #fff4e0;
+  --md-callout-warning-border: #b45309;
+  --md-callout-caution-background: #fdeceb;
+  --md-callout-caution-border: #c62828;
+  --md-diagram-background: #ffffff;
+  --md-diagram-foreground: #1c1f26;
+  --md-diagram-control-background: rgb(255 255 255 / 0.92);
+  --md-diagram-backdrop: rgb(0 0 0 / 0.45);
+}
+.markdown-body .shiki { color: var(--shiki-light, var(--md-code-foreground)); }
+.markdown-body .shiki span {
+  color: var(--shiki-light, inherit);
+  font-style: var(--shiki-light-font-style, inherit);
+  font-weight: var(--shiki-light-font-weight, inherit);
+  text-decoration: var(--shiki-light-text-decoration, inherit);
+}
+.markdown-body[data-md-code-background="shiki"] .shiki { background-color: var(--shiki-light-bg, var(--md-code-background)); }
+}
+
+@layer md-export {
+.markdown-body > .md-cover { margin-block-end: 2.5em; }
+.markdown-body .md-cover-title { margin: 0 0 0.4em; font-size: 2.25em; font-weight: var(--md-heading-weight); line-height: 1.2; }
+.markdown-body .md-cover-subtitle { margin: 0 0 0.8em; font-size: 1.35em; }
+.markdown-body :is(.md-cover-author, .md-cover-date) { margin: 0 0 0.3em; font-size: 1.1em; }
+.markdown-body .md-cover-logo { display: block; margin: 0 0 1.5em; max-width: 40%; height: auto; }
+.markdown-body > nav.md-toc { margin-block-end: 2em; }
+.markdown-body .md-toc-title { margin: 0 0 0.5em; font-size: 1.5em; font-weight: var(--md-heading-weight); line-height: 1.25; }
+.markdown-body > .md-presenter-banner { margin: 0 0 1.5em; padding: 0.4em 0.75em; border: 1px solid var(--md-border); border-radius: calc(var(--md-radius) * 0.6); color: var(--md-muted); font-size: 0.9em; }
+.markdown-body .md-image-placeholder { display: inline-block; max-width: 100%; padding: 0.1em 0.45em; border: 1px dashed var(--md-muted); border-radius: calc(var(--md-radius) * 0.6); color: var(--md-muted); font-size: 0.9em; }
+.markdown-body .md-image-placeholder:empty { display: none; }
+.markdown-body .md-diagram > figure > svg { height: auto; vertical-align: top; }
+.markdown-body .md-diagram > figure > img { vertical-align: top; }
+.markdown-body .md-diagram > figure { margin: 0; line-height: 0; text-align: center; }
+.markdown-body .md-diagram:not([data-md-interactive]) { position: static; min-height: 0; }
+.markdown-body .md-math[data-md-error] .md-math-source[title]::after { content: " (" attr(title) ")"; font-family: var(--md-font-family); font-size: 0.85em; font-style: italic; white-space: normal; }
+.markdown-body .md-math-display[data-md-error] .md-math-source[title]::after { content: attr(title); display: block; margin-top: 0.4em; }
+@media not print {
+  .markdown-body .md-cover-title { font-family: var(--md-font-family); color: #1c1f26; line-height: 1.6; }
+  .markdown-body .md-cover-subtitle { font-family: var(--md-font-family); color: #1c1f26; line-height: 1.6; }
+  .markdown-body .md-cover-author { font-family: var(--md-font-family); color: #1c1f26; line-height: 1.6; }
+  .markdown-body .md-cover-date { font-family: var(--md-font-family); color: #1c1f26; line-height: 1.6; }
+  .markdown-body .md-toc-title { font-family: var(--md-font-family); color: #1c1f26; line-height: 1.6; }
+  .markdown-body nav.md-toc li { font-family: var(--md-font-family); color: #1c1f26; line-height: 1.6; }
+  .markdown-body .shiki { color: var(--shiki-dark, var(--md-code-foreground)); }
+  .markdown-body .shiki span { color: var(--shiki-dark, inherit); font-style: var(--shiki-dark-font-style, inherit); font-weight: var(--shiki-dark-font-weight, inherit); text-decoration: var(--shiki-dark-text-decoration, inherit); }
+}
+@media print {
+  .markdown-body { color-scheme: light; --md-font-family: "Segoe UI", system-ui, -apple-system, "Roboto", "Helvetica Neue", "Arial", sans-serif; --md-font-size: 16px; --md-line-height: 1.6; --md-code-font: "SFMono-Regular", ui-monospace, "SF Mono", "Menlo", "Consolas", "Liberation Mono", monospace; --md-code-font-size: 0.85em; --md-heading-font-family: inherit; --md-heading-weight: 600; --md-h1-size: 2em; --md-h2-size: 1.6em; --md-h3-size: 1.3em; --md-h4-size: 1.15em; --md-h5-size: 1em; --md-h6-size: 0.9em; --md-content-width: 860px; --md-content-padding: 24px; --md-block-gap: 1em; --md-radius: 6px; --md-background: #ffffff; --md-foreground: #1c1f26; --md-muted: #5b6472; --md-border: #dde1e7; --md-accent: #2563eb; --md-accent-foreground: #ffffff; --md-link-color: #1d4ed8; --md-link-decoration: none; --md-wikilink-color: #1d4ed8; --md-wikilink-unresolved-color: #5b6472; --md-tag-color: #1e40af; --md-tag-background: #e8eefc; --md-heading-color: #1c1f26; --md-heading-border: transparent; --md-blockquote-border: #c9ced6; --md-hover-background: #eef1f5; --md-selection-background: #cfe0ff; --md-focus-ring: #2563eb; --md-error: #c62828; --md-warning: #9a6700; --md-mark-background: #fff3b0; --md-mark-foreground: #1c1f26; --md-table-stripe-background: #f6f7f9; --md-task-done-color: #5b6472; --md-code-background: #f3f4f6; --md-code-foreground: #1c1f26; --md-callout-bar-width: 4px; --md-callout-background: #f3f4f6; --md-callout-border: #6b7280; --md-callout-note-background: #eaf1ff; --md-callout-note-border: #2563eb; --md-callout-tip-background: #e8f7ee; --md-callout-tip-border: #15803d; --md-callout-important-background: #f1ebfe; --md-callout-important-border: #7c3aed; --md-callout-warning-background: #fff4e0; --md-callout-warning-border: #b45309; --md-callout-caution-background: #fdeceb; --md-callout-caution-border: #c62828; --md-diagram-background: #ffffff; --md-diagram-foreground: #1c1f26; --md-diagram-control-background: rgb(255 255 255 / 0.92); --md-diagram-backdrop: rgb(0 0 0 / 0.45); color: var(--md-foreground); background-color: var(--md-background); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .markdown-body :where(h1, h2, h3, h4, h5, h6) { break-after: avoid; }
+  .markdown-body .md-cover-title { font-family: var(--md-font-family); color: #1c1f26; line-height: 1.6; }
+  .markdown-body .md-cover-subtitle { font-family: var(--md-font-family); color: #1c1f26; line-height: 1.6; }
+  .markdown-body .md-cover-author { font-family: var(--md-font-family); color: #1c1f26; line-height: 1.6; }
+  .markdown-body .md-cover-date { font-family: var(--md-font-family); color: #1c1f26; line-height: 1.6; }
+  .markdown-body .md-toc-title { font-family: var(--md-font-family); color: #1c1f26; line-height: 1.6; }
+  .markdown-body nav.md-toc li { font-family: var(--md-font-family); color: #1c1f26; line-height: 1.6; }
+  .markdown-body .shiki { color: var(--shiki-light, var(--md-code-foreground)); }
+  .markdown-body .shiki span { color: var(--shiki-light, inherit); font-style: var(--shiki-light-font-style, inherit); font-weight: var(--shiki-light-font-weight, inherit); text-decoration: var(--shiki-light-text-decoration, inherit); }
+  .markdown-body > .md-presenter-banner { display: none; }
+  .markdown-body > .md-cover { break-after: page; }
+  .markdown-body > nav.md-toc { break-after: page; }
+  .markdown-body :is(pre, table) { break-inside: auto; }
+  .markdown-body tr { break-inside: avoid; }
+  .markdown-body table { display: table; max-width: 100%; overflow: visible; }
+  .markdown-body :is(th, td) { overflow-wrap: break-word; }
+  .markdown-body table.md-table-wide > :is(thead, tbody, tfoot) > tr > :is(th, td) { overflow-wrap: anywhere; }
+  .markdown-body table:is([data-md-table-continuation], [data-md-table-continued]) { width: 100%; table-layout: fixed; }
+  .markdown-body table[data-md-table-continued] { margin-block-end: 0; }
+  .markdown-body table[data-md-table-continuation] { margin-block-start: 0; }
+  .markdown-body .md-table-records { margin-block: 0 1em; }
+  .markdown-body .md-table-records > p { margin-block: 0 0.5em; }
+  .markdown-body dl.md-table-record { margin: 0; padding-block: 0.4em; border-block-start: 1px solid var(--md-border); }
+  .markdown-body dl.md-table-record > div { break-inside: avoid; overflow-wrap: anywhere; }
+  .markdown-body dl.md-table-record > div > dt { display: inline; margin: 0; font-weight: var(--md-heading-weight); }
+  .markdown-body dl.md-table-record > div > dt::after { content: ": "; }
+  .markdown-body dl.md-table-record > div > dd { display: inline; margin: 0; }
+  .markdown-body :is(h1, h2, h3, h4, h5, h6, [role="heading"])::before, .markdown-body :is(h1, h2, h3, h4, h5, h6, [role="heading"])::after { content: ""; line-height: normal; }
+  .markdown-body img { max-height: calc(297mm - 20mm - 20mm); object-fit: contain; }
+}
+}
+</style><style>@page { size: 210mm 297mm; margin: 20mm 20mm 20mm 20mm; }
+</style><style>.markfolio-site-nav { display: flex; flex-wrap: wrap; gap: 0.35em 1.25em; margin: 0 0 1.5em; padding: 0 0 0.6em; border-bottom: 1px solid var(--md-border); color: var(--md-muted); font-size: 0.875em; line-height: 1.5; }
+.markfolio-site-nav a { color: var(--md-link-color); text-decoration: underline; }
+.markfolio-site-nav a:focus-visible { outline: 2px solid var(--md-focus-ring); outline-offset: 2px; }
+.markfolio-site-nav span { margin-inline-start: auto; }
+@media print { .markfolio-site-nav { display: none; } }</style></head><body class="markdown-body"><nav class="markfolio-site-nav" aria-label="MarkFolio samples">
+<a href="../index.html">Guide home</a>
+<a href="https://github.com/ducttapecoder/markfolio/blob/main/samples/charts/README.md">View Markdown source</a>
+<a href="../markfolio-samples.zip">Download samples</a>
+<span>MarkFolio 0.2.0</span></nav><main class="md-main"><h1 class="md-heading" id="explore-charts" data-md-node="n1" data-md-start="0" data-md-end="16">Explore charts</h1>
+<p data-md-node="n3" data-md-start="18" data-md-end="502">Open <a href="scientific-charts.html">scientific-charts.md</a> and run <strong>MarkFolio: Open
+Preview to the Side</strong>. Each section is one <code>vega-lite</code> fence: a Vega-Lite 6
+specification in strict JSON with its data inline, drawn as a static vector
+figure. Start with
+<a href="scientific-charts.html#irregular-x-and-y">irregular x and y</a>,
+<a href="scientific-charts.html#asymmetric-intervals">asymmetric intervals</a> or
+<a href="scientific-charts.html#several-series">several series</a>, then copy one complete
+fence into your own document.</p>
+<table class="md-table" data-md-node="n22" data-md-start="504" data-md-end="1509">
+<thead>
+<tr data-md-node="n23" data-md-start="504" data-md-end="532">
+<th data-md-node="n24" data-md-start="504" data-md-end="512">Chart</th>
+<th data-md-node="n26" data-md-start="512" data-md-end="532">What to look for</th>
+</tr>
+</thead>
+<tbody>
+<tr data-md-node="n28" data-md-start="547" data-md-end="667">
+<td data-md-node="n29" data-md-start="547" data-md-end="609"><a href="scientific-charts.html#irregular-x-and-y">Irregular x and y</a></td>
+<td data-md-node="n32" data-md-start="609" data-md-end="667">Points at uneven positions, with explicit axis domains</td>
+</tr>
+<tr data-md-node="n34" data-md-start="668" data-md-end="793">
+<td data-md-node="n35" data-md-start="668" data-md-end="736"><a href="scientific-charts.html#asymmetric-intervals">Asymmetric intervals</a></td>
+<td data-md-node="n38" data-md-start="736" data-md-end="793">Error bars from signed <code>yError</code> and <code>yError2</code> offsets</td>
+</tr>
+<tr data-md-node="n44" data-md-start="794" data-md-end="897">
+<td data-md-node="n45" data-md-start="794" data-md-end="842"><a href="scientific-charts.html#error-band">Error band</a></td>
+<td data-md-node="n48" data-md-start="842" data-md-end="897">A line inside a band from a lower to an upper field</td>
+</tr>
+<tr data-md-node="n50" data-md-start="898" data-md-end="996">
+<td data-md-node="n51" data-md-start="898" data-md-end="942"><a href="scientific-charts.html#log-axes">Log axes</a></td>
+<td data-md-node="n54" data-md-start="942" data-md-end="996">Both axes logarithmic over six orders of magnitude</td>
+</tr>
+<tr data-md-node="n56" data-md-start="997" data-md-end="1109">
+<td data-md-node="n57" data-md-start="997" data-md-end="1064"><a href="scientific-charts.html#heatmap-with-a-continuous-legend">Heatmap</a></td>
+<td data-md-node="n60" data-md-start="1064" data-md-end="1109">The sequential ramp and a gradient legend</td>
+</tr>
+<tr data-md-node="n62" data-md-start="1110" data-md-end="1208">
+<td data-md-node="n63" data-md-start="1110" data-md-end="1175"><a href="scientific-charts.html#distribution-and-box-plot">Distribution</a></td>
+<td data-md-node="n66" data-md-start="1175" data-md-end="1208">A histogram beside a box plot</td>
+</tr>
+<tr data-md-node="n68" data-md-start="1209" data-md-end="1281">
+<td data-md-node="n69" data-md-start="1209" data-md-end="1249"><a href="scientific-charts.html#facets">Facets</a></td>
+<td data-md-node="n72" data-md-start="1249" data-md-end="1281">One small chart per category</td>
+</tr>
+<tr data-md-node="n74" data-md-start="1282" data-md-end="1388">
+<td data-md-node="n75" data-md-start="1282" data-md-end="1332"><a href="scientific-charts.html#long-labels">Long labels</a></td>
+<td data-md-node="n78" data-md-start="1332" data-md-end="1388">Category names cut with an ellipsis at a fixed width</td>
+</tr>
+<tr data-md-node="n80" data-md-start="1389" data-md-end="1509">
+<td data-md-node="n81" data-md-start="1389" data-md-end="1445"><a href="scientific-charts.html#several-series">Several series</a></td>
+<td data-md-node="n84" data-md-start="1445" data-md-end="1509">The categorical palette, a legend, lines joined in <code>x</code> order</td>
+</tr>
+</tbody>
+</table>
+<h2 class="md-heading" id="what-to-expect" data-md-node="n88" data-md-start="1511" data-md-end="1528">What to expect</h2>
+<p data-md-node="n90" data-md-start="1530" data-md-end="1739"><a href="transforms-and-time.html">Time and transforms</a> adds UTC temporal axes,
+regression, loess, density, fold/calculate/filter, generated sequences, area,
+arc and reference-rule marks, plus fence ID/class attributes.</p>
+<p data-md-node="n94" data-md-start="1741" data-md-end="2338"><a href="data-files.html">Data from files</a> draws charts from a CSV, a JSON and a TSV
+file in the <code>data</code> folder beside it: <code>"data": {"url": "data/rainfall.csv"}</code>.
+To see a redraw, run <strong>MarkFolio: Copy Samples to Folder…</strong> first (the
+installed copy is read-only) and open the copy's <code>charts/data-files.md</code>
+beside its preview. In <code>data/rainfall.csv</code>, change February's
+<code>52</code> to <code>90</code> and save: the rainfall chart is drawn again with a taller February
+bar. Undo and save to restore it. Rename the file and the chart shows its
+source card with <code>MD-RENDER-CHART-DATA-MISSING</code>; rename it back and the chart
+returns.</p>
+<p data-md-node="n115" data-md-start="2340" data-md-end="2692">The chart's text and axes take the page's text colour, and its data colours
+follow the light or dark theme. Use the chart's buttons to copy its source or
+reveal it in the editor. HTML, PDF and deck exports draw the same figure.
+Word draws it as a picture when the export has a browser; without one, Word
+shows the chart's source as code with a warning.</p>
+<p data-md-node="n117" data-md-start="2694" data-md-end="2932"><a href="chart-diagnostics.html">chart-diagnostics.md</a> holds deliberate problems: a
+zero on a log axis, a lower error written with the wrong sign and data named
+by a web address. Each section says which warning or error to expect and how to fix
+it.</p>
+<p data-md-node="n121" data-md-start="2934" data-md-end="3079">The <a href="../guide/math-and-diagrams.html#charts-vega-lite">math and diagrams guide</a>
+describes what a chart may contain, its limits and its diagnostics.</p></main></body></html>
