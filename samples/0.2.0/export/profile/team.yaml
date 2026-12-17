@@ -1,0 +1,44 @@
+# Profile id "team" (the file stem): the Cedar team's house style for branded-report.md.
+# Paths are relative to this file. Every field here is honoured by
+# HTML, PDF and Word alike. No font files: each slot names a family with system fallbacks, so
+# HTML and PDF use the machine's fonts where a family is missing; `fonts.available` tells Word
+# that readers have the three families, so Word names them (and embeds none).
+version: 1
+extends: base-light
+title: Cedar team report
+description: A green-and-sand report style with a logo cover, contents and numbered headings.
+
+palette: { cedar: "#1f5f4a", moss: "#4c7a5f", sand: "#f4efe6", ink: "#1d2a33" }
+colors: { border: "#c9d3cf" }
+
+fonts:
+  body:    { family: Noto Serif, fallbacks: [Georgia, serif] }
+  heading: { family: Noto Sans, fallbacks: [Arial, sans-serif] }
+  mono:    { family: Noto Sans Mono, fallbacks: [Consolas, monospace] }
+  available: [Noto Serif, Noto Sans, Noto Sans Mono]
+
+styles:
+  body:    { size: 10.5pt, lineHeight: 1.45, spaceAfter: 6pt, color: ink }
+  heading: { font: heading, weight: 700, color: cedar, keepWithNext: true }
+  h1:      { size: 20pt, spaceAfter: 10pt }
+  h2:      { size: 14pt, spaceBefore: 16pt, spaceAfter: 6pt }
+  quote:   { italic: true, color: muted, border: { sides: [left], width: 3pt, color: moss } }
+  link:    { color: cedar, underline: true }
+  table:   { border: { sides: all, width: 0.5pt, color: border }, stripe: sand, repeatHeader: true }
+  table-header: { weight: 700, background: "#dfe9e3", color: ink }
+  title:   { color: cedar }
+  caption: { italic: true, color: muted }
+
+page:
+  size: A4
+  margins: 22mm 20mm
+  header: { left: ["Cedar team"], right: [{ field: title }] }
+  footer: { left: ["Internal sample, not a real company"], right: ["Page ", { field: page }, " of ", { field: pages }] }
+
+cover: { mode: generated, fields: [title, subtitle, author, date], logo: { path: brand/cedar-logo.svg, width: 36mm } }
+toc:   { enabled: true, depth: 2, title: Contents, pageNumbers: true }
+numbering: { headings: { levels: 2 }, pages: { style: decimal, countCover: false } }
+
+docx:
+  math: native
+  strict: false

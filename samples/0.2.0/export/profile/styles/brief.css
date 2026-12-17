@@ -1,0 +1,5 @@
+/* Document export decoration: page geometry belongs in the profile. */
+.markdown-body .panel {
+  border-inline-start: 0.2em solid var(--md-accent);
+  padding-inline-start: 1em;
+}

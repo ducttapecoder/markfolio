@@ -1,0 +1,26 @@
+{
+  "study": "Optical density of three strains over two days",
+  "units": { "hours": "h", "od": "OD600" },
+  "results": {
+    "rows": [
+      { "hours": 0, "od": 0.05, "strain": "alpha" },
+      { "hours": 8, "od": 0.21, "strain": "alpha" },
+      { "hours": 16, "od": 0.62, "strain": "alpha" },
+      { "hours": 24, "od": 0.94, "strain": "alpha" },
+      { "hours": 36, "od": 1.12, "strain": "alpha" },
+      { "hours": 48, "od": 1.18, "strain": "alpha" },
+      { "hours": 0, "od": 0.05, "strain": "beta" },
+      { "hours": 8, "od": 0.14, "strain": "beta" },
+      { "hours": 16, "od": 0.39, "strain": "beta" },
+      { "hours": 24, "od": 0.71, "strain": "beta" },
+      { "hours": 36, "od": 0.98, "strain": "beta" },
+      { "hours": 48, "od": 1.07, "strain": "beta" },
+      { "hours": 0, "od": 0.05, "strain": "gamma" },
+      { "hours": 8, "od": 0.09, "strain": "gamma" },
+      { "hours": 16, "od": 0.2, "strain": "gamma" },
+      { "hours": 24, "od": 0.41, "strain": "gamma" },
+      { "hours": 36, "od": 0.66, "strain": "gamma" },
+      { "hours": 48, "od": 0.81, "strain": "gamma" }
+    ]
+  }
+}

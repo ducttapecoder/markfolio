@@ -1,0 +1,7 @@
+.markdown-body {
+  --md-accent: #a94b16;
+}
+
+.markdown-body h2 {
+  border-bottom: 2px solid var(--md-accent);
+}

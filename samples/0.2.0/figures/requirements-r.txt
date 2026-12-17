@@ -1,0 +1,3 @@
+# Install explicitly in R: install.packages("ggplot2")
+# Recorded for navigation; MarkFolio does not install or apply this file.
+ggplot2

@@ -1,0 +1,33 @@
+# MarkFolio workspace settings for this sample folder (open the folder itself in VS Code).
+# Templates and daily notes work alongside the optional typed project/person schemas.
+templates: templates
+daily:
+  folder: daily
+  template: templates/daily.md
+schemas:
+  types:
+    project:
+      folder: projects
+      name: "{{title}}"
+      template: templates/project.md
+      properties:
+        status: { type: enum, values: [planned, active, blocked, done] }
+        owner: { type: link, to: person }
+        due: { type: date }
+        estimate: { type: number }
+        active: { type: boolean }
+      formulas:
+        open_summary: 'status != "done"'
+        owner_name: 'related("owner").map(value.title)'
+    person:
+      folder: people
+      properties:
+        active: { type: boolean }
+      formulas:
+        project_count: 'count(backlinks("owner", "project").filter(value.file.folder == "projects"))'
+    daily:
+      folder: daily
+      properties:
+        focus: { type: text }
+# Uncomment to refuse Export Folder for this workspace:
+# publication: disabled

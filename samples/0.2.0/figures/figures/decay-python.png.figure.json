@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "source": {
+    "path": "../analysis/decay.py",
+    "locator": { "kind": "line", "line": 35 }
+  },
+  "data": [
+    "../data/decay.csv"
+  ],
+  "environment": ["../requirements.txt"],
+  "producer": {
+    "task": {
+      "folder": "..",
+      "type": "process",
+      "source": "Workspace",
+      "name": "figure: decay (Python)"
+    },
+    "staging": "../.markfolio/figure-staging/decay-python.png"
+  },
+  "output": { "sha256": "770d01a1f8549fa4302969b1ceb28fc66c60870df13483d662c00fccdb450ce5" }
+}

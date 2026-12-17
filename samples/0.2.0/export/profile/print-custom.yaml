@@ -1,0 +1,18 @@
+# Select this optional profile for Word; stylesheets have no Word equivalent.
+version: 1
+extends: base-light
+title: Word evidence brief
+description: Image equations and running section headings for the advanced report.
+page:
+  size: Letter
+  header:
+    onFirstPage: false
+    left: [{ field: section }]
+    right: [{ field: date }]
+  footer: { right: [{ field: page }] }
+cover: { verticalAlign: center }
+footnotes: { marks: label }
+styles:
+  notes: { italic: true, color: muted }
+  code-block: { syntaxTheme: light-plus-tuned }
+docx: { math: image, strict: false }

@@ -1,0 +1,5 @@
+version: 1
+extends: base-light
+title: Standard 4 by 3 slides
+description: Compare the rich talk on the standard canvas.
+slides: { size: standard }

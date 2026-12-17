@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="96" viewBox="0 0 240 96" role="img" aria-label="Cedar team">
+  <title>Cedar team</title>
+  <rect x="0" y="0" width="96" height="96" rx="18" fill="#1f5f4a"/>
+  <path d="M48 14 L72 46 H58 L76 70 H20 L38 46 H24 Z" fill="#f4efe6"/>
+  <rect x="44" y="70" width="8" height="14" fill="#f4efe6"/>
+  <rect x="112" y="30" width="112" height="14" rx="7" fill="#1f5f4a"/>
+  <rect x="112" y="54" width="76" height="12" rx="6" fill="#4c7a5f"/>
+</svg>

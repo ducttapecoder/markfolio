@@ -1,0 +1,11 @@
+# Paths here are relative to this profile; the document's cover.source is relative to its Markdown.
+version: 1
+extends: base-dark
+title: Dark evidence brief
+description: A dark HTML brief with labelled section notes and a centred print cover.
+page: { size: Letter }
+cover: { verticalAlign: center }
+footnotes: { marks: label }
+numbering: { pages: { style: lower-roman, countCover: true } }
+html: { css: styles/brief.css }
+pdf: { css: styles/brief.css }

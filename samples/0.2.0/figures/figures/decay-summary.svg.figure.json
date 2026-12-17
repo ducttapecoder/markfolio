@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "source": {
+    "path": "../analysis/summary.py",
+    "locator": { "kind": "line", "line": 33 }
+  },
+  "data": ["../data/decay.csv"],
+  "producer": {
+    "task": {
+      "folder": "..",
+      "type": "process",
+      "source": "Workspace",
+      "name": "figure: decay summary (SVG)"
+    }
+  }
+}

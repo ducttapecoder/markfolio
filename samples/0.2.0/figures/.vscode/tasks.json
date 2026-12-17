@@ -1,0 +1,33 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "figure: decay (Python)",
+      "type": "process",
+      "command": "python",
+      "linux": { "command": "python3" },
+      "osx": { "command": "python3" },
+      "args": ["analysis/decay.py", "data/decay.csv", ".markfolio/figure-staging/decay-python.png"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "figure: decay (R)",
+      "type": "process",
+      "command": "Rscript",
+      "args": ["analysis/decay.R", "data/decay.csv", ".markfolio/figure-staging/decay-r.png"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "figure: decay summary (SVG)",
+      "type": "process",
+      "command": "python",
+      "linux": { "command": "python3" },
+      "osx": { "command": "python3" },
+      "args": ["analysis/summary.py", "data/decay.csv", "figures/decay-summary.svg"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    }
+  ]
+}

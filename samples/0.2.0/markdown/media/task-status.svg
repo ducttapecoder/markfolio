@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="150" viewBox="0 0 360 150" role="img" aria-label="Task status: three done, two in progress, one waiting">
+  <title>Task status</title>
+  <rect x="0" y="0" width="360" height="150" fill="#ffffff"/>
+  <g fill="#1d2a33" font-family="sans-serif" font-size="14">
+    <text x="16" y="40">Done</text>
+    <text x="16" y="82">In progress</text>
+    <text x="16" y="124">Waiting</text>
+  </g>
+  <g>
+    <rect x="120" y="24" width="180" height="22" fill="#1f5f4a"/>
+    <rect x="120" y="66" width="120" height="22" fill="#3b7dbf"/>
+    <rect x="120" y="108" width="60" height="22" fill="#c98a2b"/>
+  </g>
+  <g fill="#1d2a33" font-family="sans-serif" font-size="13">
+    <text x="308" y="40">3</text>
+    <text x="248" y="82">2</text>
+    <text x="188" y="124">1</text>
+  </g>
+</svg>

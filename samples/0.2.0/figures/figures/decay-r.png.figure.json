@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "source": {
+    "path": "../analysis/decay.R",
+    "locator": { "kind": "line", "line": 23 }
+  },
+  "data": [
+    "../data/decay.csv"
+  ],
+  "environment": ["../requirements-r.txt"],
+  "producer": {
+    "task": {
+      "folder": "..",
+      "type": "process",
+      "source": "Workspace",
+      "name": "figure: decay (R)"
+    },
+    "staging": "../.markfolio/figure-staging/decay-r.png"
+  },
+  "output": { "sha256": "aa7666194a191c30510c4f81a9ae47d670940d53741ab22b86377b2b5c546021" }
+}
