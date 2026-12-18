@@ -36,9 +36,10 @@ and theme you chose (`markfolio.preview.flavor`,
 target you selected earlier can list Problems here that a fresh window does
 not.
 
-The same guide and samples also ship, for each release, as a versioned pack
-(browsable files and one archive) in the public companion repository, linked
-from the extension's listing. No account or network service is needed to read
+The same guide and samples are also online, as a website and one archive, in
+the public companion repository linked from the extension's listing. The
+website and the repository's `main` show the latest release; each release's
+own copy stays under its tag, such as `v0.2.2`. No account or network service is needed to read
 these local sources; PDF and deck export need a compatible local browser.
 
 ## Open your first preview
